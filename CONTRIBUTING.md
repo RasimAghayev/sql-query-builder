@@ -22,10 +22,10 @@ This project and everyone participating in it is governed by our [Code of Conduc
 
 1. Fork the repository
 2. Clone your fork: git clone https://github.com/YOUR_USERNAME/sql-query-builder.git
-3. Create a branch: git checkout -b feature/your-feature-name
+3. Create a branch from `test` named `<type>/<issue>-<slug>` (see [Branch Naming](#branch-naming)): git checkout -b fix/42-escape-identifiers test
 4. Make your changes
 5. Run tests and linting
-6. Push to your fork and submit a Pull Request
+6. Push to your fork and submit a Pull Request into `test`
 
 ## How to Contribute
 
@@ -129,28 +129,28 @@ Use the appropriate issue template:
 
 Follow [Conventional Commits](https://www.conventionalcommits.org/):
 
-\\\
+```
 <type>[optional scope]: <description>
 
 [optional body]
 
 [optional footer(s)]
-\\\
+```
 
-Types: eat, ix, docs, style, efactor, 	est, chore, perf
+Types: `feat fix chore docs test refactor perf ci build style security`
 
 Examples:
-- eat: add new retry policy configuration
-- ix: handle null pointer in circuit breaker
+- feat: add new retry policy configuration
+- fix: handle null pointer in circuit breaker
 - docs: update installation instructions
 
 ### Branch Naming
 
-- eature/<short-description> - New features
-- ix/<short-description> - Bug fixes
-- docs/<short-description> - Documentation updates
-- efactor/<short-description> - Code refactoring
-- 	est/<short-description> - Test additions
+Branches follow `<type>/<issue>-<slug>` (for example `fix/42-escape-identifiers`) and are opened as pull requests into `test`.
+Changes are promoted `test` → `preview` → `main`; direct pushes and force-pushes to `test`, `preview` and `main` are not allowed.
+Dependency bot branches (`dependabot/*`, `renovate/*`) target `preview`.
+
+Allowed types: `feat fix chore docs test refactor perf ci build style security sync` (`sync/*` is used by the back-merge automation).
 
 ## Recognition
 
