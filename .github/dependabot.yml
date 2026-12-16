@@ -6,6 +6,7 @@ updates:
   # GitHub Actions
   - package-ecosystem: "github-actions"
     directory: "/"
+    cooldown: { default-days: 7 }   # supply-chain: skip versions younger than 7 days (security updates bypass it)
     schedule:
       interval: "weekly"
       day: "monday"
